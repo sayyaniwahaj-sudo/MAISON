@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON — Premium Fashion</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark: #171714;
+    --cream: #f5f1e9;
+    --gold: #c7a76c;
+    --muted: #88877e;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(245,241,233,.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #ded9cf;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    letter-spacing: 5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #b18c4d;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-actions button {
+    background: none;
+    border: none;
+    font-size: 19px;
+}
+
+.cart-count {
+    font-size: 11px;
+    background: var(--dark);
+    color: white;
+    border-radius: 50%;
+    padding: 3px 6px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 690px;
+    background:
+    linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.05)),
+    url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800') center/cover;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: appear 1s ease;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 7vw, 95px);
+    line-height: 1.08;
+    font-weight: 500;
+}
+
+.hero p {
+    max-width: 440px;
+    color: #e0ded7;
+    line-height: 1.9;
+    margin: 25px 0 35px;
+}
+
+.primary-btn {
+    display: inline-block;
+    padding: 17px 35px;
+    background: var(--gold);
+    color: #171714;
+    border: 1px solid var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    background: transparent;
+    color: white;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    padding: 110px 20px 70px;
+}
+
+.intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px 7% 100px;
+}
+
+.category {
+    height: 420px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.category img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.category:hover img {
+    transform: scale(1.08);
+}
+
+.category h3 {
+    position: absolute;
+    bottom: 35px;
+    left: 30px;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+}
+
+.category::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 0;
+    background: linear-gradient(transparent,rgba(0,0,0,.6));
+}
+
+/* PRODUCTS */
+
+.shop {
+    padding: 80px 7% 110px;
+    background: #fffdf8;
+}
+
+.shop-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.shop-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    font-weight: 500;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter {
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid #d8d3c9;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.filter.active,
+.filter:hover {
+    background: var(--dark);
+    color: white;
+}
+
+.search-box {
+    padding: 12px 15px;
+    border: 1px solid #d8d3c9;
+    outline: none;
+    background: transparent;
+    width: 220px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    position: relative;
+    animation: appear .5s ease;
+}
+
+.product-image {
+    height: 340px;
+    position: relative;
+    overflow: hidden;
+    background: #eee9df;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+}
+
+.product-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: white;
+    padding: 7px 12px;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.wishlist {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    border: none;
+    background: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 17px;
+}
+
+.product-info {
+    padding: 18px 0;
+}
+
+.product-info h3 {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.product-info p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 7px 0;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.add-btn {
+    border: none;
+    background: var(--dark);
+    color: white;
+    padding: 11px 15px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.add-btn:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+/* BANNER */
+
+.banner {
+    min-height: 450px;
+    background:
+    linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.5)),
+    url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 40px;
+}
+
+.banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px,6vw,70px);
+    font-weight: 500;
+}
+
+.banner p {
+    margin: 20px 0 30px;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+}
+
+.newsletter p {
+    color: var(--muted);
+    margin: 15px 0 25px;
+}
+
+.newsletter form {
+    display: flex;
+    justify-content: center;
+    max-width: 480px;
+    margin: auto;
+}
+
+.newsletter input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #ccc;
+    background: transparent;
+    outline: none;
+}
+
+.newsletter button {
+    border: none;
+    padding: 0 23px;
+    background: var(--dark);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 70px 7% 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 50px;
+}
+
+.footer-grid h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.footer-grid h4 {
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.footer-grid p,
+.footer-grid a {
+    display: block;
+    color: #aaa99f;
+    font-size: 13px;
+    line-height: 2.3;
+}
+
+.copyright {
+    border-top: 1px solid #35352f;
+    padding-top: 25px;
+    color: #888;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* CART DRAWER */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-drawer {
+    position: fixed;
+    right: -420px;
+    top: 0;
+    width: min(400px, 90%);
+    height: 100vh;
+    background: var(--cream);
+    z-index: 201;
+    padding: 30px;
+    transition: .4s;
+    overflow-y: auto;
+}
+
+.cart-drawer.show {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 20px;
+}
+
+.cart-header button {
+    border: none;
+    background: none;
+    font-size: 25px;
+}
+
+.cart-items {
+    padding: 25px 0;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 13px;
+}
+
+.cart-total {
+    font-weight: bold;
+    padding: 20px 0;
+    font-size: 18px;
+}
+
+.empty {
+    color: var(--muted);
+    padding: 30px 0;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 1000px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category {
+        height: 320px;
+    }
+}
+
+@media(max-width: 650px) {
+    .navbar {
+        height: auto;
+        padding: 20px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 17px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .product-image {
+        height: 220px;
+    }
+
+    .shop {
+        padding: 60px 5%;
+    }
+
+    .shop-heading h2 {
+        font-size: 35px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .filters {
+        width: 100%;
+    }
+}
+
+@media(max-width: 380px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo">MAISON.</a>
+
+    <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#categories">Collections</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button onclick="openCart()">Bag <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">THE ART OF EVERYDAY LUXURY</div>
+        <h1>Elegance is an attitude.</h1>
+        <p>Discover a carefully curated collection of timeless pieces designed for those who appreciate the beauty of simplicity.</p>
+        <a href="#shop" class="primary-btn">Explore Collection →</a>
+    </div>
+</section>
+
+<section class="intro" id="about">
+    <div class="eyebrow">WELCOME TO MAISON</div>
+    <h2>Less, But Better.</h2>
+    <p>Thoughtful designs. Premium essentials. Timeless style.<br>Discover fashion that speaks without saying a word.</p>
+</section>
+
+<section class="categories" id="categories">
+    <div class="category" onclick="filterProducts('Women')">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700" alt="Women's fashion">
+        <h3>Women</h3>
+    </div>
+
+    <div class="category" onclick="filterProducts('Men')">
+        <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=700" alt="Men's fashion">
+        <h3>Men</h3>
+    </div>
+
+    <div class="category" onclick="filterProducts('Accessories')">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700" alt="Fashion accessories">
+        <h3>Accessories</h3>
+    </div>
+</section>
+
+<section class="shop" id="shop">
+    <div class="shop-heading">
+        <h2>Curated For You</h2>
+        <input type="text" class="search-box" id="search" placeholder="Search collection...">
+    </div>
+
+    <div class="filters">
+        <button class="filter active" onclick="filterProducts('All',this)">All</button>
+        <button class="filter" onclick="filterProducts('Men',this)">Men</button>
+        <button class="filter" onclick="filterProducts('Women',this)">Women</button>
+        <button class="filter" onclick="filterProducts('Accessories',this)">Accessories</button>
+    </div>
+
+    <br><br>
+
+    <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="banner">
+    <div>
+        <div class="eyebrow">NEW SEASON / NEW ENERGY</div>
+        <h2>Make Every Detail Count.</h2>
+        <p>THE NEW COLLECTION IS HERE</p>
+        <a href="#shop" class="primary-btn">Discover More</a>
+    </div>
+</section>
+
+<section class="newsletter">
+    <h2>Stay In The Know.</h2>
+    <p>Subscribe to receive updates, exclusive offers and new arrivals.</p>
+    <form id="newsletterForm">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">SUBSCRIBE</button>
+    </form>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h3>MAISON.</h3>
+            <p>Redefining modern fashion through timeless design, quality and simplicity.</p>
+        </div>
+
+        <div>
+            <h4>EXPLORE</h4>
+            <a href="#home">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#categories">Collections</a>
+            <a href="#about">About</a>
+        </div>
+
+        <div>
+            <h4>CONTACT</h4>
+            <p>Email: hello@maison.com</p>
+            <p>Instagram: @maison</p>
+        </div>
+    </div>
+
+    <div class="copyright">
+        © 2026 MAISON. ALL RIGHTS RESERVED.
+    </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <h2>Your Shopping Bag</h2>
+        <button onclick="closeCart()">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+        <p class="empty">Your bag is currently empty.</p>
+    </div>
+
+    <div class="cart-total" id="cartTotal">Total: $0</div>
+</aside>
+
+<script>
+const products = [
+    {
+        name: "Classic Linen Shirt",
+        category: "Men",
+        price: 49,
+        image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600",
+        tag: "BESTSELLER"
+    },
+    {
+        name: "Elegant Summer Dress",
+        category: "Women",
+        price: 75,
+        image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600",
+        tag: "NEW"
+    },
+    {
+        name: "Minimal Leather Bag",
+        category: "Accessories",
+        price: 95,
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600",
+        tag: "PREMIUM"
+    },
+    {
+        name: "Modern Casual Jacket",
+        category: "Men",
+        price: 110,
+        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600",
+        tag: "POPULAR"
+    },
+    {
+        name: "Classic Women's Blazer",
+        category: "Women",
+        price: 89,
+        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600",
+        tag: "NEW"
+    },
+    {
+        name: "Luxury Sunglasses",
+        category: "Accessories",
+        price: 39,
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600",
+        tag: "TRENDING"
+    },
+    {
+        name: "Premium White Sneakers",
+        category: "Men",
+        price: 85,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
+        tag: "POPULAR"
+    },
+    {
+        name: "Women's Everyday Outfit",
+        category: "Women",
+        price: 69,
+        image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600",
+        tag: "BESTSELLER"
+    }
+];
+
+let cart = [];
+let activeCategory = "All";
+
+function displayProducts() {
+    const grid = document.getElementById("productGrid");
+    const search = document.getElementById("search").value.toLowerCase();
+
+    const filtered = products.filter(p =>
+        (activeCategory === "All" || p.category === activeCategory) &&
+        p.name.toLowerCase().includes(search)
+    );
+
+    grid.innerHTML = filtered.map((p) => {
+        const index = products.indexOf(p);
+
+        return `
+        <div class="product-card">
+            <div class="product-image">
+                <img src="${p.image}" alt="${p.name}">
+                <span class="product-tag">${p.tag}</span>
+                <button class="wishlist" onclick="wishlist(this)">♡</button>
+            </div>
+            <div class="product-info">
+                <h3>${p.name}</h3>
+                <p>${p.category}</p>
+                <div class="product-bottom">
+                    <span class="price">$${p.price}</span>
+                    <button class="add-btn" onclick="addToCart(${index})">ADD +</button>
+                </div>
+            </div>
+        </div>`;
+    }).join("");
+
+    if (filtered.length === 0) {
+        grid.innerHTML = "<p>No products found.</p>";
+    }
+}
+
+function filterProducts(category, button) {
+    activeCategory = category;
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll(".filter").forEach(b => {
+            if (b.textContent.trim() === category) b.classList.add("active");
+        });
+    }
+
+    displayProducts();
+    document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+
+function addToCart(index) {
+    const product = products[index];
+    const existing = cart.find(item => item.name === product.name);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({...product, quantity: 1});
+    }
+
+    updateCart();
+}
+
+function updateCart() {
+    const items = document.getElementById("cartItems");
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+    document.getElementById("cartCount").textContent = count;
+    document.getElementById("cartTotal").textContent = "Total: $" + total;
+
+    if (cart.length === 0) {
+        items.innerHTML = '<p class="empty">Your bag is currently empty.</p>';
+        return;
+    }
+
+    items.innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <div>
+                <strong>${item.name}</strong>
+                <p>$${item.price} × ${item.quantity}</p>
+            </div>
+            <button onclick="removeItem('${item.name}')">Remove</button>
+        </div>
+    `).join("");
+}
+
+function removeItem(name) {
+    cart = cart.filter(item => item.name !== name);
+    updateCart();
+}
+
+function openCart() {
+    document.getElementById("cartDrawer").classList.add("show");
+    document.getElementById("overlay").classList.add("show");
+}
+
+function closeCart() {
+    document.getElementById("cartDrawer").classList.remove("show");
+    document.getElementById("overlay").classList.remove("show");
+}
+
+function wishlist(button) {
+    button.textContent = button.textContent === "♡" ? "♥" : "♡";
+}
+
+document.getElementById("search").addEventListener("input", displayProducts);
+
+document.getElementById("newsletterForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Thank you for subscribing!");
+    this.reset();
+});
+
+displayProducts();
+</script>
+
+</body>
+</html>
